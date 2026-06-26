@@ -79,8 +79,10 @@ variable "enabled_apis" {
     "cloudresourcemanager.googleapis.com",
     "iam.googleapis.com",
     "serviceusage.googleapis.com",
-    "iamcredentials.googleapis.com",
-    "sts.googleapis.com",
+    "iamcredentials.googleapis.com", # Workload Identity Federation Credentials
+    "sts.googleapis.com",            # Security Token Service (Workload Identity)
+    "cloudkms.googleapis.com",       # Cloud Key Management Service
+    "cloudasset.googleapis.com",     # Cloud Asset Inventory
     "logging.googleapis.com",
     "monitoring.googleapis.com",
     "orgpolicy.googleapis.com",
