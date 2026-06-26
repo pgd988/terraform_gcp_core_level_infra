@@ -1,0 +1,12 @@
+project_id                 = "my-gcp-core-project-id"
+region                     = "europe-west1"
+zone                       = "europe-west1-b"
+environment                = "core"
+org_id                     = "123456789012" # Optional
+network_name               = "core-vpc"
+public_subnet_cidr         = "10.0.1.0/24"
+private_subnet_cidr        = "10.0.2.0/24"
+gcs_bucket_name            = "my-unique-core-infra-bucket"
+artifact_registry_repo_id  = "core-artifacts"
+enable_deletion_protection = true
+manage_apis                = true
