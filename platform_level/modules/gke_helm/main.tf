@@ -39,6 +39,7 @@ resource "helm_release" "argo_rollouts" {
   name       = "argo-rollouts"
   repository = "https://argoproj.github.io/argo-helm"
   chart      = "argo-rollouts"
+  version    = "2.41.0"
   namespace  = var.argo_rollouts_namespace
 
   lifecycle {

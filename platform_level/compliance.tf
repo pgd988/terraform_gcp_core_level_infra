@@ -1,5 +1,8 @@
 module "soc2_compliance" {
-  source = "github.com/GoogleCloudPlatform/gcp-hardening-toolkit//blueprints/gcp-compliance-soc2?ref=main"
+  # Pinned to an official release tag (calver format: vYYYY.MM.DD-<short_sha>).
+  # The project publishes an automated release tag for every commit to main.
+  # To update: find the latest tag at https://github.com/GoogleCloudPlatform/gcp-hardening-toolkit/releases
+  source = "github.com/GoogleCloudPlatform/gcp-hardening-toolkit//blueprints/gcp-compliance-soc2?ref=v2026.06.17-ab723cc"
 
   parent          = "projects/${var.project_id}"
   project_id      = var.project_id

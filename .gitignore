@@ -45,3 +45,6 @@ trivy-*.json
 trivy-*.html
 trivy-*.sarif
 *.sarif
+
+# AI Agent Configuration
+.agents/
