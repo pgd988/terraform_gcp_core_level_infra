@@ -1,0 +1,25 @@
+project_id  = "my-gcp-core-project-id"
+region      = "europe-west1"
+zone        = "europe-west1-b"
+environment = "platform"
+
+# --- Feature Toggles ---
+# Turn features on/off individually as needed:
+enable_gke              = true
+enable_gke_internals    = true
+enable_helm             = true
+enable_argocd           = false
+enable_kyverno          = false
+enable_lb               = true
+enable_app_vm           = false
+enable_db_vm            = false
+enable_rmq_vm           = false
+enable_redis_vm         = false
+enable_monitoring_vm    = false
+enable_gitlab_vm        = false
+enable_gitlab_runner_vm = false
+enable_soc2_compliance  = false
+
+# --- Configuration Override Examples ---
+main_domain      = "my-domain.com"
+gke_cluster_name = "my-prod-cluster"

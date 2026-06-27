@@ -48,6 +48,16 @@ resource "google_compute_subnetwork" "private_subnet" {
     metadata             = "INCLUDE_ALL_METADATA"
   }
 
+  secondary_ip_range {
+    range_name    = "pods-range"
+    ip_cidr_range = "10.10.0.0/16"
+  }
+
+  secondary_ip_range {
+    range_name    = "services-range"
+    ip_cidr_range = "10.11.0.0/20"
+  }
+
   lifecycle {
     prevent_destroy = true
   }
