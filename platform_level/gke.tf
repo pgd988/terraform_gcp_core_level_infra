@@ -12,6 +12,7 @@ module "gke_cluster" {
   services_secondary_range_name = "services-range"
   main_domain                   = var.main_domain
   enable_workload_identity      = var.enable_workload_identity
+  enable_dataplane_v2           = var.enable_dataplane_v2
   resource_labels               = local.common_labels
 
   kms_key_name              = google_kms_crypto_key.gke_secrets_key.id

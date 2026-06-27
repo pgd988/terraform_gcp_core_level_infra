@@ -51,12 +51,15 @@ resource "google_container_cluster" "primary" {
     }
   }
 
-  datapath_provider = "ADVANCED_DATAPATH"
+  datapath_provider = var.enable_dataplane_v2 ? "ADVANCED_DATAPATH" : "LEGACY_DATAPATH"
 
   monitoring_config {
-    advanced_datapath_observability_config {
-      enable_metrics = true
-      enable_relay   = true
+    dynamic "advanced_datapath_observability_config" {
+      for_each = var.enable_dataplane_v2 ? [1] : []
+      content {
+        enable_metrics = true
+        enable_relay   = true
+      }
     }
   }
 }

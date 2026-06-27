@@ -55,6 +55,12 @@ variable "enable_workload_identity" {
   default     = false
 }
 
+variable "enable_dataplane_v2" {
+  description = "Enable Dataplane V2 (ADVANCED_DATAPATH eBPF architecture)"
+  type        = bool
+  default     = true
+}
+
 # Default Node Pool
 variable "default_pool_min_count" {
   type    = number

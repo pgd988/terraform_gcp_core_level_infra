@@ -60,6 +60,7 @@ enable_kyverno          = true  # Controls Kyverno policy engine
 enable_helm             = true  # Controls Helm chart releases
 enable_argocd           = true  # Controls ArgoCD ecosystem
 enable_internals        = true  # Controls GKE namespace & service bootstrapping
+enable_dataplane_v2     = true  # Controls GKE Dataplane V2 eBPF architecture
 ```
 
 ---

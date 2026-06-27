@@ -19,6 +19,7 @@ enable_monitoring_vm    = false
 enable_gitlab_vm        = false
 enable_gitlab_runner_vm = false
 enable_soc2_compliance  = false
+enable_dataplane_v2     = true
 
 # --- Configuration Override Examples ---
 main_domain      = "my-domain.com"

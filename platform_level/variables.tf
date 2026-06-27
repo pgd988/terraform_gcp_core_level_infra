@@ -114,6 +114,12 @@ variable "enable_workload_identity" {
   default     = true
 }
 
+variable "enable_dataplane_v2" {
+  description = "Toggle GKE Dataplane V2 (ADVANCED_DATAPATH eBPF architecture)."
+  type        = bool
+  default     = true
+}
+
 # --- GKE Configuration Parameters ---
 
 variable "gke_cluster_name" {
