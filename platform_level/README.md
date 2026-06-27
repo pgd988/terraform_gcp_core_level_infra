@@ -7,7 +7,7 @@ This directory contains the **Platform Layer** Terraform configuration, managing
 ## 🏛️ Architecture & Key Concepts
 
 ### 1. Decoupled State Consumption (Google Secret Manager)
-Instead of relying on tightly coupled `terraform_remote_state` backends, this layer discovers core infrastructure dynamically by reading resource IDs published to **Google Secret Manager (GSM)** by the Core deployment ([data.tf](file:///Users/pgd988/den/chrono_repos/tmp/terraform_gcp_core_level_infra/platform_level/data.tf)):
+Instead of relying on tightly coupled `terraform_remote_state` backends, this layer discovers core infrastructure dynamically by reading resource IDs published to **Google Secret Manager (GSM)** by the Core deployment ([data.tf](./data.tf)):
 - `core-infra-vpc-id` & `core-infra-vpc-name`
 - `core-infra-public-subnet-id` & `core-infra-private-subnet-id`
 
@@ -17,7 +17,7 @@ Resources are strictly separated according to network security best practices:
 - **Private Subnet**: Host for GKE cluster nodes and internal services (`app_vm`, `db_vm`, `rmq_vm`, `redis_vm`, `monitoring_vm`, `gitlab_runner_vm`).
 
 ### 3. Application-Layer Secrets Encryption (Cloud KMS)
-Active by default ([kms.tf](file:///Users/pgd988/den/chrono_repos/tmp/terraform_gcp_core_level_infra/platform_level/kms.tf)), the platform deploys dedicated Customer-Managed Encryption Keys (CMEK) via Cloud KMS (`gke-app-secrets-keyring` / `gke-app-secrets-key` with 90-day rotation) to ensure Kubernetes secrets stored in `etcd` are always encrypted at the application layer. IAM bindings (`roles/cloudkms.cryptoKeyEncrypterDecrypter`) are automatically managed for GKE and Compute Engine service agents.
+Active by default ([kms.tf](./kms.tf)), the platform deploys dedicated Customer-Managed Encryption Keys (CMEK) via Cloud KMS (`gke-app-secrets-keyring` / `gke-app-secrets-key` with 90-day rotation) to ensure Kubernetes secrets stored in `etcd` are always encrypted at the application layer. IAM bindings (`roles/cloudkms.cryptoKeyEncrypterDecrypter`) are automatically managed for GKE and Compute Engine service agents.
 
 ### 4. Accidental Status Change Protection
 To prevent unintentional outages or data loss caused by accidental variable edits (e.g., toggling `enable_gke = false` or `enable_lb = false` by mistake), strict deletion protection is enforced across all feature modules:
@@ -43,7 +43,7 @@ To prevent unintentional outages or data loss caused by accidental variable edit
 
 ## 🎛️ Granular Feature Toggles
 
-All platform components can be independently enabled or disabled via input variables defined in [variables.tf](file:///Users/pgd988/den/chrono_repos/tmp/terraform_gcp_core_level_infra/platform_level/variables.tf):
+All platform components can be independently enabled or disabled via input variables defined in [variables.tf](./variables.tf):
 
 ```hcl
 enable_gke              = true  # Controls GKE cluster & node pools

@@ -45,11 +45,36 @@ GCP APIs are explicitly enabled and managed in `apis.tf`. You can toggle API man
 To safeguard core infrastructure against accidental destroy operations, **deletion protection is enabled by default** across all created objects (VPC, Subnets, GCS Buckets, Artifact Registries, GSM Secrets).
 This can be toggled via the variable `enable_deletion_protection` in `terraform.tfvars`.
 
-## Deployed Services
-- **Google Secret Manager (GSM)**: API management and ID sharing secrets.
-- **VPC & Subnets**: Custom VPC with isolated public and private subnets (`private_ip_google_access = true`).
-- **Cloud NAT & Cloud Router**: Secure outbound internet connectivity for private subnets.
-- **Firewall Rules**: Internal communication, IAP SSH (`35.235.240.0/20`), ICMP, and GCP Health Checks (`130.211.0.0/22`, `35.191.0.0/16`).
-- **Google Cloud Storage (GCS)**: Secure core storage bucket with versioning and uniform bucket-level access.
-- **Artifact Registry**: Core container repository.
-- **Organisation Governance**: Project metadata and baseline organization policy documentation.
+## 🗂️ Repository Structure & Multi-Tier Architecture
+
+This repository is organized into distinct layers to enforce strict separation of concerns, independent lifecycle management, and decoupled state sharing.
+
+```text
+.
+├── bootstrap/          # 0️⃣ State Bootstrap Provisioner
+├── [Root *.tf]         # 1️⃣ Core Infrastructure Layer
+├── platform_level/     # 2️⃣ Platform Shared Services Layer
+└── app_level/          # 3️⃣ Application Observability & Storage Layer
+```
+
+### 1️⃣ Core Infrastructure Layer (Root Directory `./`)
+Manages foundational network, security, and storage infrastructure required by all downstream projects.
+- **Key Resources**: VPC & Subnets ([network.tf](./network.tf)), Cloud NAT/Router, Core Firewall Rules ([firewall.tf](./firewall.tf)), Core Storage Bucket ([storage.tf](./storage.tf)), Container Artifact Registry ([artifact_registry.tf](./artifact_registry.tf)), and API enablement ([apis.tf](./apis.tf)).
+- **State Export**: Publishes `core-infra-*` IDs (VPC, Subnets, Buckets) into Google Secret Manager ([gsm_outputs.tf](./gsm_outputs.tf)).
+
+### 2️⃣ Platform Shared Services Layer (`platform_level/`)
+Consumes foundational network IDs from GSM and deploys shared platform workloads.
+- **Key Resources**: VPC-native GKE Clusters ([gke.tf](./platform_level/gke.tf)) with Customer-Managed KMS keys for Application-Layer Secrets Encryption ([kms.tf](./platform_level/kms.tf)), Cloud SQL instances, Cloud Redis cache, Cloud Functions v2, RabbitMQ VM instance groups ([vms.tf](./platform_level/vms.tf)), and GitOps/Governance tools (ArgoCD, Kyverno, Helm releases).
+- **State Export**: Publishes `platform-gke-cluster-name` into Google Secret Manager ([gsm_outputs.tf](./platform_level/gsm_outputs.tf)).
+
+### 3️⃣ Application Observability & Storage Layer (`app_level/`)
+Consumes Core and Platform IDs from GSM to manage application-focused reliability and storage constructs active by default.
+- **Key Resources**: Application Backup Storage Buckets ([storage.tf](./app_level/storage.tf)), Log-based Observability Metrics ([metrics.tf](./app_level/metrics.tf)), GCS Log Routing Sinks ([logging.tf](./app_level/logging.tf)), Cloud Monitoring Dashboards ([monitoring.tf](./app_level/monitoring.tf)), Alerting Policies ([alerts.tf](./app_level/alerts.tf)), and Site Reliability Engineering 99.9% Availability SLOs ([sre.tf](./app_level/sre.tf)).
+
+### 0️⃣ State Bootstrap Provisioner (`bootstrap/`)
+A dedicated subproject resolving the remote backend chicken-and-egg problem by provisioning the centralized remote GCS state bucket using local state, followed by state migration via `terraform init -migrate-state`.
+
+---
+
+## 🔒 Accidental Deletion & Status Change Protection
+Across all layers, critical resources (VPCs, GKE clusters, databases, buckets, monitoring SLOs) enforce explicit safeguards (`lifecycle { prevent_destroy = true }` and `deletion_protection = true`). This prevents operational terraform runs or accidental variable toggles from causing destructive outages.
